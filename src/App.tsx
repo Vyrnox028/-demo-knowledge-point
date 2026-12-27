@@ -1,12 +1,12 @@
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import {
   ArrowRight,
   BookOpen,
   ExternalLink,
+  MapPin,
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import {LocationMap} from './components/LocationMap';
 import {WhatsAppEnquiry} from './components/WhatsAppEnquiry';
 import {
   BATCH_TIMINGS,
@@ -48,7 +48,7 @@ function SafeImage({
         <BookOpen className="mb-3 h-9 w-9 text-[#1D4ED8]" aria-hidden="true" />
         <p className="text-sm font-medium text-[#0F1E3D]">{fallbackTitle}</p>
         <p className="mt-1 text-xs text-[#64748B]">
-          Knowledge Point · Line Bazar, Purnea
+          Sample image · Knowledge Point
         </p>
       </div>
     );
@@ -71,15 +71,6 @@ export default function App() {
   const [selectedEnquiryCourse, setSelectedEnquiryCourse] = useState(
     ENQUIRY_COURSE_OPTIONS[0],
   );
-  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
-
-  useEffect(() => {
-    const handleQuotaExceeded = () => setGmpQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    return () => {
-      window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    };
-  }, []);
 
   const visibleCourses =
     courseFilter === 'all'
@@ -105,23 +96,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white pb-14 text-[#0F1E3D] md:pb-0">
-      {gmpQuotaExceeded && (
-        <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs text-amber-900 shadow-sm md:text-sm">
-          <span>
-            Google Maps Platform quota reached. If you are the app owner, visit{' '}
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-amber-950 underline hover:text-amber-800"
-            >
-              maps developer site
-            </a>{' '}
-            for instructions to update your account.
-          </span>
-        </div>
-      )}
-
       {/* Top Bar Contract: Brand wordmark — 4 concise links — 1 primary action */}
       <header className="sticky top-0 z-40 border-b border-[#DCE4F0] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 md:h-16">
@@ -189,14 +163,14 @@ export default function App() {
                 </p>
 
                 <h1 className="mt-4 text-[clamp(2rem,4.4vw,3.35rem)] font-bold leading-[1.12] tracking-tight text-[#0F1E3D]">
-                  Focused coaching for Classes 8–12, NEET and JEE.
+                  Focused coaching for{' '}
+                  <span className="whitespace-nowrap">Classes 8–12</span>, NEET
+                  and JEE.
                 </h1>
 
                 <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#475569] sm:text-base">
-                  Structured classroom teaching, weekly test practice, and clear
-                  doubt-clearing support for students and families in Purnea.
-                  Sample timings, results, and address lines on this demo page
-                  are clearly marked placeholders.
+                  Structured classroom teaching, weekly tests, and doubt-clearing
+                  support for students in Purnea.
                 </p>
 
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
@@ -218,8 +192,8 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DCE4F0] bg-[#F4F7FB] lg:aspect-auto lg:h-full lg:min-h-[380px]">
+              <div className="flex flex-col lg:col-span-6">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DCE4F0] bg-[#F4F7FB] lg:aspect-auto lg:h-full lg:min-h-[360px]">
                   <SafeImage
                     src={HERO_MEDIA.primary}
                     alt={HERO_MEDIA.primaryAlt}
@@ -227,14 +201,17 @@ export default function App() {
                     className="h-full w-full object-cover"
                   />
                 </div>
+                <p className="mt-2 text-right text-xs text-[#64748B]">
+                  Sample photo
+                </p>
               </div>
             </div>
 
             {/* Full-width 4-column summary strip below hero split */}
             <div className="mt-10 grid grid-cols-2 gap-6 border-t border-[#DCE4F0] pt-8 md:mt-14 md:grid-cols-4 md:gap-8">
               <div>
-                <p className="font-mono text-xl font-medium tabular-nums text-[#0F1E3D] sm:text-2xl">
-                  8–12
+                <p className="whitespace-nowrap font-display text-xl font-semibold text-[#0F1E3D] sm:text-2xl">
+                  Classes 8–12
                 </p>
                 <p className="mt-1 text-xs text-[#64748B] sm:text-sm">
                   Foundation &amp; board classes
@@ -261,7 +238,7 @@ export default function App() {
                   Demo
                 </p>
                 <p className="mt-1 text-xs text-[#64748B] sm:text-sm">
-                  Preview with placeholders
+                  Sample details marked clearly
                 </p>
               </div>
             </div>
@@ -274,7 +251,7 @@ export default function App() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="text-xs font-medium text-[#1D4ED8]">
-                  Academic Programmes
+                  Academic Programmes · Sample
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F1E3D] sm:text-3xl">
                   Courses for school boards and competitive exams
@@ -325,7 +302,9 @@ export default function App() {
                         <span className="font-mono tabular-nums text-[#1D4ED8]">
                           {course.code}
                         </span>
-                        <span>{course.classesLabel}</span>
+                        <span className="whitespace-nowrap">
+                          {course.classesLabel}
+                        </span>
                       </div>
 
                       <h3 className="mt-3 text-xl font-semibold tracking-tight text-[#0F1E3D]">
@@ -362,40 +341,28 @@ export default function App() {
                 );
               })}
 
-              {/* Secondary study spotlight */}
-              <div className="overflow-hidden rounded-xl border border-[#DCE4F0] bg-[#F4F7FB] md:col-span-12">
-                <div className="grid grid-cols-1 items-stretch md:grid-cols-12">
-                  <div className="aspect-[4/3] w-full md:col-span-5 md:aspect-auto">
-                    <SafeImage
-                      src={HERO_MEDIA.secondary}
-                      alt={HERO_MEDIA.secondaryAlt}
-                      fallbackTitle="NCERT study material & test series"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center p-6 md:col-span-7 md:p-10">
-                    <p className="text-xs font-medium text-[#1D4ED8]">
-                      Demo Placeholder · Study Support
-                    </p>
-                    <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#0F1E3D] sm:text-2xl">
-                      Printed notes, chapter sheets, and mock test papers
-                    </h3>
-                    <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#475569]">
-                      Confirm exact study material details, library access, and
-                      scholarship test dates when finalizing this website for
-                      Knowledge Point.
-                    </p>
-                    <div className="mt-6">
-                      <a
-                        href="#enquiry"
-                        className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-[#DCE4F0] bg-white px-5 py-2.5 text-sm font-medium text-[#0F1E3D] transition-colors hover:border-[#1D4ED8]/40 hover:text-[#1D4ED8]"
-                      >
-                        <span>Ask about syllabus &amp; fees</span>
-                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
+              {/* Text-only Sample Study Support note (no desk photo) */}
+              <div className="flex flex-col justify-between gap-5 rounded-xl border border-[#DCE4F0] bg-[#F4F7FB] p-6 sm:flex-row sm:items-center md:col-span-12 md:p-8">
+                <div>
+                  <p className="text-xs font-medium text-[#1D4ED8]">
+                    Sample · Study Support
+                  </p>
+                  <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-[#0F1E3D] sm:text-xl">
+                    Printed notes, chapter sheets, and mock test papers
+                  </h3>
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#475569]">
+                    Unconfirmed sample feature — verify study material, library
+                    access, and scholarship test dates before publishing.
+                  </p>
                 </div>
+
+                <a
+                  href="#enquiry"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#DCE4F0] bg-white px-5 py-2.5 text-sm font-medium text-[#0F1E3D] transition-colors hover:border-[#1D4ED8]/40 hover:text-[#1D4ED8]"
+                >
+                  <span>Ask about syllabus &amp; fees</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
@@ -409,7 +376,7 @@ export default function App() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-[#1D4ED8]">
-                Why Choose Us
+                Why Choose Us · Sample
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F1E3D] sm:text-3xl">
                 Built around steady daily practice and clear communication
@@ -444,13 +411,13 @@ export default function App() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="text-xs font-medium text-[#1D4ED8]">
-                  Batch Timings · Demo Placeholders
+                  Batch Timings · Sample
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F1E3D] sm:text-3xl">
                   Sample classroom schedule
                 </h2>
                 <p className="mt-2 max-w-xl text-sm text-[#475569]">
-                  All slots below are placeholder demo timings. Call{' '}
+                  All slots below are sample timings. Call{' '}
                   <a
                     href={CENTRE_CONTACT.phoneTel}
                     className="font-mono tabular-nums font-medium text-[#1D4ED8] hover:underline"
@@ -530,20 +497,18 @@ export default function App() {
           className="scroll-mt-16 border-y border-[#DCE4F0] bg-[#F4F7FB] py-14 md:py-20"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium text-[#1D4ED8]">
-                  Results · Demo Placeholders
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F1E3D] sm:text-3xl">
-                  Student achievements showcase
-                </h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#475569]">
-                  No unverified scores are displayed in this demo. Replace these
-                  placeholder slots with real student names, photos, and
-                  verified board or entrance results before publishing.
-                </p>
-              </div>
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-[#1D4ED8]">
+                Results · Sample
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F1E3D] sm:text-3xl">
+                Student achievements showcase
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#475569]">
+                No unverified scores are displayed in this demo. Replace these
+                sample cards with real student names and verified board or
+                entrance results before publishing.
+              </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -634,7 +599,7 @@ export default function App() {
 
                   <div>
                     <p className="text-xs font-medium text-[#64748B]">
-                      Office Hours (Demo placeholder)
+                      Office Hours (Sample)
                     </p>
                     <p className="mt-1 font-mono text-sm tabular-nums text-[#334155]">
                       {CENTRE_CONTACT.officeHoursPlaceholder}
@@ -650,13 +615,55 @@ export default function App() {
           </div>
         </section>
 
-        {/* Location Map Section */}
+        {/* Location Section — single "Open in Google Maps" button */}
         <section
           id="location"
           className="scroll-mt-16 border-t border-[#DCE4F0] bg-[#F4F7FB] py-14 md:py-20"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <LocationMap quotaExceeded={gmpQuotaExceeded} />
+            <div className="rounded-xl border border-[#DCE4F0] bg-white p-6 sm:p-10">
+              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium text-[#1D4ED8]">
+                    Location · Sample
+                  </p>
+                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F1E3D] sm:text-3xl">
+                    Visit us in Line Bazar, Purnea
+                  </h2>
+
+                  <dl className="mt-6 grid grid-cols-1 gap-5 border-t border-[#DCE4F0] pt-6 text-sm sm:grid-cols-2">
+                    <div>
+                      <dt className="text-xs font-medium text-[#64748B]">
+                        Address (Sample)
+                      </dt>
+                      <dd className="mt-1 font-medium text-[#0F1E3D]">
+                        {CENTRE_CONTACT.addressPlaceholder}
+                      </dd>
+                    </div>
+
+                    <div>
+                      <dt className="text-xs font-medium text-[#64748B]">
+                        Visiting Hours (Sample)
+                      </dt>
+                      <dd className="mt-1 font-mono text-[13px] tabular-nums text-[#334155]">
+                        {CENTRE_CONTACT.officeHoursPlaceholder}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <a
+                  href={CENTRE_CONTACT.mapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+                >
+                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Open in Google Maps</span>
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       </main>
@@ -700,22 +707,8 @@ export default function App() {
             <p>
               <strong className="font-medium text-[#0F1E3D]">Demo Notice:</strong>{' '}
               This single-page website is a demo preview for Knowledge Point,
-              Line Bazar, Purnea. Batch timings, fees, street landmark, office
-              hours, and student result cards are placeholders and must be
-              replaced with verified details before launch.
-            </p>
-            <p className="mt-2">
-              Interactive map features are powered by Google Maps and are
-              subject to the{' '}
-              <a
-                href="https://maps.google.com/help/terms_maps/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-[#0F1E3D]"
-              >
-                Google Maps End User Additional Terms of Service
-              </a>
-              .
+              Line Bazar, Purnea. All unconfirmed details and photos are marked
+              as Sample and must be replaced before launch.
             </p>
           </div>
         </div>
