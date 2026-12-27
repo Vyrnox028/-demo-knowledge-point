@@ -1,0 +1,6 @@
+{
+  "name": "Knowledge Point — Purnea (Demo)",
+  "description": "One-page mobile-first demo website for Knowledge Point coaching centre in Line Bazar, Purnea covering Classes 8–12, NEET/JEE, batch timings, results placeholders, WhatsApp enquiry, and live Google Map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
